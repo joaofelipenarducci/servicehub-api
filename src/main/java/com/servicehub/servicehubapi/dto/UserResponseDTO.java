@@ -1,98 +1,106 @@
-package com.servicehub.servicehubapi.dto; // Define o pacote onde a classe UserResponseDTO está localizada.
 
-import io.swagger.v3.oas.annotations.media.Schema; // Permite documentar a classe e seus campos no Swagger.
+package com.servicehub.servicehubapi.dto;
 
-import java.time.LocalDateTime; // Permite trabalhar com data e hora.
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.time.LocalDateTime;
 
-@Schema(description = "Dados públicos do usuário") // Descreve no Swagger que esta classe contém dados públicos.
-public class UserResponseDTO { // Declara a classe usada para enviar dados do usuário nas respostas da API.
+@Schema(description = "Dados públicos do usuário")
+public class UserResponseDTO {
 
-    @Schema(description = "Identificador do usuário", example = "1") // Descreve o ID e mostra um exemplo no Swagger.
-    private Long id; // Armazena o identificador do usuário.
+    @Schema(description = "Identificador do usuário", example = "1")
+    private Long id;
 
-    @Schema(description = "Nome completo do usuário", example = "João Felipe") // Descreve o nome e mostra um exemplo.
-    private String fullName; // Armazena o nome completo do usuário.
+    @Schema(description = "Nome completo do usuário", example = "João Felipe")
+    private String fullName;
 
-    @Schema(description = "E-mail do usuário", example = "joao@email.com") // Descreve o e-mail e mostra um exemplo.
-    private String email; // Armazena o e-mail do usuário.
+    @Schema(description = "E-mail do usuário", example = "joao@email.com")
+    private String email;
 
-    @Schema(description = "Telefone do usuário", example = "(62) 99999-9999") // Descreve o telefone e mostra um exemplo.
-    private String phone; // Armazena o telefone do usuário.
+    @Schema(description = "Perfil do usuário", example = "PROVIDER")
+    private String role;
 
-    @Schema(description = "Biografia do usuário", example = "Desenvolvedor de software") // Descreve a biografia e mostra um exemplo.
-    private String bio; // Armazena a biografia do usuário.
+    @Schema(description = "Telefone do usuário")
+    private String phone;
 
-    @Schema(description = "URL da imagem de perfil", example = "https://site.com/avatar.jpg") // Descreve o endereço da imagem.
-    private String avatarUrl; // Armazena a URL da imagem de perfil.
+    @Schema(description = "Biografia do usuário")
+    private String bio;
 
-    @Schema(description = "Indica se o usuário está ativo", example = "true") // Descreve o status do usuário.
-    private Boolean active; // Armazena true para ativo ou false para inativo.
+    @Schema(description = "URL da imagem de perfil")
+    private String avatarUrl;
 
-    @Schema(description = "Data de criação do usuário") // Descreve a data de criação no Swagger.
-    private LocalDateTime createdAt; // Armazena a data e hora de criação.
+    @Schema(description = "Indica se o usuário está ativo")
+    private Boolean active;
 
-    @Schema(description = "Data da última atualização do usuário") // Descreve a data de atualização no Swagger.
-    private LocalDateTime updatedAt; // Armazena a data e hora da última atualização.
+    @Schema(description = "Data de criação do usuário")
+    private LocalDateTime createdAt;
 
-    public UserResponseDTO() { // Cria um construtor vazio, necessário para algumas operações do Java e do Spring.
-    } // Finaliza o construtor vazio.
+    @Schema(description = "Data da última atualização do usuário")
+    private LocalDateTime updatedAt;
 
-    public UserResponseDTO( // Cria um construtor para preencher todos os dados do usuário.
-                            Long id, // Recebe o identificador do usuário.
-                            String fullName, // Recebe o nome completo.
-                            String email, // Recebe o e-mail.
-                            String phone, // Recebe o telefone.
-                            String bio, // Recebe a biografia.
-                            String avatarUrl, // Recebe a URL da imagem.
-                            Boolean active, // Recebe o status do usuário.
-                            LocalDateTime createdAt, // Recebe a data de criação.
-                            LocalDateTime updatedAt // Recebe a data de atualização.
+    public UserResponseDTO() {
+    }
+
+    public UserResponseDTO(
+            Long id,
+            String fullName,
+            String email,
+            String role,
+            String phone,
+            String bio,
+            String avatarUrl,
+            Boolean active,
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt
     ) {
-        this.id = id; // Atribui o ID recebido ao atributo da classe.
-        this.fullName = fullName; // Atribui o nome recebido ao atributo da classe.
-        this.email = email; // Atribui o e-mail recebido ao atributo da classe.
-        this.phone = phone; // Atribui o telefone recebido ao atributo da classe.
-        this.bio = bio; // Atribui a biografia recebida ao atributo da classe.
-        this.avatarUrl = avatarUrl; // Atribui a URL recebida ao atributo da classe.
-        this.active = active; // Atribui o status recebido ao atributo da classe.
-        this.createdAt = createdAt; // Atribui a data de criação recebida.
-        this.updatedAt = updatedAt; // Atribui a data de atualização recebida.
-    } // Finaliza o construtor completo.
+        this.id = id;
+        this.fullName = fullName;
+        this.email = email;
+        this.role = role;
+        this.phone = phone;
+        this.bio = bio;
+        this.avatarUrl = avatarUrl;
+        this.active = active;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
 
-    public Long getId() { // Cria um método para consultar o ID.
-        return id; // Retorna o ID do usuário.
-    } // Finaliza o método getId.
+    public Long getId() {
+        return id;
+    }
 
-    public String getFullName() { // Cria um método para consultar o nome completo.
-        return fullName; // Retorna o nome completo.
-    } // Finaliza o método getFullName.
+    public String getFullName() {
+        return fullName;
+    }
 
-    public String getEmail() { // Cria um método para consultar o e-mail.
-        return email; // Retorna o e-mail.
-    } // Finaliza o método getEmail.
+    public String getEmail() {
+        return email;
+    }
 
-    public String getPhone() { // Cria um método para consultar o telefone.
-        return phone; // Retorna o telefone.
-    } // Finaliza o método getPhone.
+    public String getRole() {
+        return role;
+    }
 
-    public String getBio() { // Cria um método para consultar a biografia.
-        return bio; // Retorna a biografia.
-    } // Finaliza o método getBio.
+    public String getPhone() {
+        return phone;
+    }
 
-    public String getAvatarUrl() { // Cria um método para consultar a URL da imagem.
-        return avatarUrl; // Retorna a URL da imagem.
-    } // Finaliza o método getAvatarUrl.
+    public String getBio() {
+        return bio;
+    }
 
-    public Boolean getActive() { // Cria um método para consultar o status do usuário.
-        return active; // Retorna true ou false.
-    } // Finaliza o método getActive.
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
 
-    public LocalDateTime getCreatedAt() { // Cria um método para consultar a data de criação.
-        return createdAt; // Retorna a data de criação.
-    } // Finaliza o método getCreatedAt.
+    public Boolean getActive() {
+        return active;
+    }
 
-    public LocalDateTime getUpdatedAt() { // Cria um método para consultar a data de atualização.
-        return updatedAt; // Retorna a data de atualização.
-    } // Finaliza o método getUpdatedAt.
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-} // Finaliza a classe UserResponseDTO.
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+}

@@ -25,6 +25,10 @@ public class UserRequestDTO {
     @Schema(description = "Senha do usuário", example = "Senha123") // Documenta a senha no Swagger.
     private String password;
 
+    @Size(max = 20, message = "O perfil deve ter no máximo 20 caracteres") // Limita o tamanho do perfil.
+    @Schema(description = "Perfil do usuário", example = "PROVIDER") // Documenta o perfil no Swagger.
+    private String role = "CLIENT"; // Define CLIENT como perfil padrão.
+
     @Size(max = 20, message = "O telefone deve ter no máximo 20 caracteres") // Limita o tamanho do telefone.
     @Schema(description = "Telefone do usuário", example = "(62) 99999-9999") // Documenta o telefone no Swagger.
     private String phone;
@@ -62,6 +66,14 @@ public class UserRequestDTO {
 
     public void setPassword(String password) { // Permite definir a senha.
         this.password = password; // Armazena a senha recebida.
+    }
+
+    public String getRole() { // Permite consultar o perfil do usuário.
+        return role; // Retorna o perfil informado.
+    }
+
+    public void setRole(String role) { // Permite definir o perfil do usuário.
+        this.role = role; // Armazena o perfil recebido.
     }
 
     public String getPhone() { // Permite consultar o telefone.
